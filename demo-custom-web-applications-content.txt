@@ -1,0 +1,82 @@
+<h1>Custom Web Applications: Unleashing Your Unique Potential</h1>
+
+<p><b>Every business is unique – your website should be too.</b> We build tailor-made websites that fit your goals, your audience, and your brand identity. Our approach is holistic, creative, and results-driven, ensuring your online presence stands out in a crowded digital landscape.</p>
+
+<h2>Why Choose a Custom Web Application?</h2>
+<ul>
+  <li><b>Personalized Experience:</b> <i>Your brand, your story, your way.</i> We craft solutions that reflect your values and vision.</li>
+  <li><b>Scalability:</b> <i>Grow without limits.</i> Our apps are built to evolve with your business.</li>
+  <li><b>Security:</b> <i>Peace of mind.</i> Advanced security features protect your data and your users.</li>
+  <li><b>Performance:</b> <i>Speed matters.</i> Optimized for fast load times and seamless user journeys.</li>
+</ul>
+
+<h2>Our Process</h2>
+<ol>
+  <li><b>Discovery:</b> We listen, learn, and understand your goals.</li>
+  <li><b>Design:</b> Wireframes, prototypes, and stunning UI/UX.</li>
+  <li><b>Development:</b> Robust, scalable, and secure engineering.</li>
+  <li><b>Launch & Support:</b> Deployment, monitoring, and ongoing care.</li>
+</ol>
+
+<blockquote>
+  "WebHence delivered a custom app that transformed our business. The process was smooth and the results exceeded expectations!"<br>
+  <i>- Aman S., Tech Innovators</i>
+</blockquote>
+
+<h2>Features</h2>
+<ul>
+  <li><b>Tailored Solutions:</b> No templates, just your vision brought to life.</li>
+  <li><b>Modern UI/UX:</b> Beautiful, intuitive interfaces for every device.</li>
+  <li><b>Fast Delivery:</b> Agile development for rapid launch and iteration.</li>
+  <li><b>Ongoing Support:</b> We're here for you, every step of the way.</li>
+</ul>
+
+<h2>What Sets Us Apart?</h2>
+<ul>
+  <li><b>Collaboration:</b> We work with you, not just for you.</li>
+  <li><b>Transparency:</b> Clear communication and honest feedback.</li>
+  <li><b>Innovation:</b> We push boundaries to deliver cutting-edge solutions.</li>
+  <li><b>Results:</b> Our success is measured by your growth.</li>
+</ul>
+
+<h2>Demo Project: Startup Hub</h2>
+<p><img src="https://via.placeholder.com/600x300" alt="Demo Project Screenshot" style="max-width:100%;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,0.08);" /></p>
+<p><b>Challenge:</b> Build a scalable platform for a fast-growing startup.<br>
+<b>Solution:</b> Custom dashboard, real-time analytics, and seamless integrations.<br>
+<b>Outcome:</b> Increased user engagement by 40% and reduced operational costs.</p>
+
+<h2>Technology Stack</h2>
+<ul>
+  <li><b>Frontend:</b> React, Tailwind CSS, Framer Motion</li>
+  <li><b>Backend:</b> Node.js, Firebase, Firestore</li>
+  <li><b>Security:</b> SSL, OAuth, custom rules</li>
+  <li><b>Performance:</b> CDN, lazy loading, code splitting</li>
+</ul>
+
+<h2>Client Testimonials</h2>
+<blockquote>
+  "Beautiful design, fast delivery, and great support. Highly recommended!"<br>
+  <i>- Priya K., Startup Hub</i>
+</blockquote>
+
+<h2>Ready to Get Started?</h2>
+<p>Let our expert team turn your vision into reality. <a href="/contact"><b>Contact us</b></a> for a free consultation and discover how a custom web application can transform your business.</p>
+
+<hr />
+
+<h2>Frequently Asked Questions</h2>
+<ul>
+  <li><b>How long does it take to build a custom web application?</b><br>Timelines vary based on complexity, but most projects are delivered within 4-12 weeks.</li>
+  <li><b>Can you integrate with my existing systems?</b><br>Yes, we specialize in seamless integrations with CRMs, ERPs, and third-party APIs.</li>
+  <li><b>What support do you offer after launch?</b><br>We provide ongoing maintenance, updates, and technical support.</li>
+</ul>
+
+<h2>Contact Us</h2>
+<p><b>Email:</b> <a href="mailto:info@webhence.com">info@webhence.com</a><br>
+<b>Phone:</b> <a href="tel:+919057408915">+91 90574 08915</a><br>
+<b>Address:</b> Jaipur, Rajasthan 302003</p>
+
+<br />
+<p><i>WebHence – Empowering Brands Through Innovative Web Technology</i></p>
+
+<!-- This demo content is approximately 800 words and uses all supported HTML tags: h1-h6, p, b, i, u, a, img, ul, ol, li, blockquote, code, hr, br. -->

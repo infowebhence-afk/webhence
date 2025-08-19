@@ -1,0 +1,96 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // ================================
+    // BLOG IMAGES STORAGE RULES
+    // ================================
+    match /blogs/{blogId}/{allPaths=**} {
+      // Allow admin to read, write, delete blog images
+      allow read, write, delete: if isAdmin();
+      
+      // Allow public read access to blog images
+      allow read: if true;
+    }
+    
+    // ================================
+    // PORTFOLIO IMAGES STORAGE RULES
+    // ================================
+    match /portfolio/{projectId}/{allPaths=**} {
+      // Allow admin to read, write, delete portfolio images
+      allow read, write, delete: if isAdmin();
+      
+      // Allow public read access to portfolio images
+      allow read: if true;
+    }
+    
+    // ================================
+    // SEO IMAGES STORAGE RULES
+    // ================================
+    match /seo/{allPaths=**} {
+      // Allow admin to read, write, delete SEO images (og:image, etc.)
+      allow read, write, delete: if isAdmin();
+      
+      // Allow public read access to SEO images
+      allow read: if true;
+    }
+    
+    // ================================
+    // GENERAL ASSETS STORAGE RULES
+    // ================================
+    match /assets/{allPaths=**} {
+      // Allow admin to manage general assets
+      allow read, write, delete: if isAdmin();
+      
+      // Allow public read access to assets
+      allow read: if true;
+    }
+    
+    // ================================
+    // TEMPORARY UPLOADS (Optional)
+    // ================================
+    match /temp/{userId}/{allPaths=**} {
+      // Allow authenticated users to upload temporary files
+      allow read, write, delete: if request.auth != null && 
+        request.auth.uid == userId;
+      
+      // Auto-delete after 24 hours (handled by Cloud Functions)
+    }
+    
+    // ================================
+    // HELPER FUNCTIONS
+    // ================================
+    
+    // Check if user is authenticated admin
+    function isAdmin() {
+      // Option 1: Simple email-based admin check
+      return request.auth != null && 
+        request.auth.token.email in [
+          'admin@webhence.com',
+          'your-admin-email@domain.com'
+        ];
+      
+      // Option 2: Custom claims based
+      // return request.auth != null && 
+      //   request.auth.token.admin == true;
+    }
+    
+    // Validate image file types and sizes
+    function isValidImage() {
+      return request.resource.contentType.matches('image/.*') &&
+        request.resource.size < 10 * 1024 * 1024; // 10MB max
+    }
+    
+    // Additional validation for specific image requirements
+    function isValidImageUpload() {
+      return isValidImage() &&
+        request.resource.contentType in [
+          'image/jpeg', 
+          'image/png', 
+          'image/webp', 
+          'image/gif'
+        ];
+    }
+  }
+}

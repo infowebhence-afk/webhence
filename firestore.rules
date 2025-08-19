@@ -1,0 +1,250 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ================================
+    // BRAND IMAGES COLLECTION RULES
+    // ================================
+    match /brandImages/{imageId} {
+      // Public read access for all brand images
+      allow read: if true;
+      // Admin write access (create, update, delete)
+      allow write: if isAdmin();
+      allow create: if isAdmin();
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+    // ================================
+    // TEAM COLLECTION RULES
+    // ================================
+    match /team/{teamId} {
+      // Public read access for all team members
+      allow read: if true;
+
+      // Admin write access (create, update, delete)
+      allow write: if isAdmin();
+
+      // Optional: Add validation for team member creation/updates
+      allow create: if isAdmin() && validateTeamData(request.resource.data);
+      allow update: if isAdmin() && validateTeamData(request.resource.data);
+      allow delete: if isAdmin();
+    }
+    
+    // ================================
+    // BLOGS COLLECTION RULES
+    // ================================
+    match /blogs/{blogId} {
+  // Public read access for all blogs
+  allow read: if true;
+      
+      // Admin write access (create, update, delete)
+      allow write: if isAdmin();
+      
+      // Additional validation for blog creation/updates
+      allow create: if isAdmin() && 
+        validateBlogData(request.resource.data);
+      
+      allow update: if isAdmin() && 
+        validateBlogData(request.resource.data);
+      
+      allow delete: if isAdmin();
+    }
+    
+    // ================================
+    // PORTFOLIO COLLECTION RULES
+    // ================================
+    match /portfolio/{projectId} {
+      // Anyone can read portfolio data
+      allow read: if true;
+      // Only admin can write, create, update, or delete
+      allow write: if isAdmin();
+      allow create: if isAdmin() && validatePortfolioData(request.resource.data);
+      allow update: if isAdmin() && validatePortfolioData(request.resource.data);
+      allow delete: if isAdmin();
+    }
+    
+    // ================================
+    // CONTACTS COLLECTION RULES
+    // ================================
+    match /contacts/{contactId} {
+      // Public can only create (submit contact forms)
+      allow create: if validateContactData(request.resource.data);
+      
+      // Admin can read, update, and delete
+      allow read: if isAdmin();
+      allow update: if isAdmin() && 
+        validateContactUpdateData(request.resource.data);
+      allow delete: if isAdmin();
+    }
+    
+    // ================================
+    // SEO COLLECTION RULES
+    // ================================
+    match /seo/{seoId} {
+      // Anyone can read SEO data
+      allow read: if true;
+      // Only admin can write, create, update, or delete
+      allow write: if isAdmin();
+      allow create: if isAdmin() && validateSeoData(request.resource.data);
+      allow update: if isAdmin() && validateSeoData(request.resource.data);
+      allow delete: if isAdmin();
+    }
+    
+    // ================================
+    // QUOTES COLLECTION RULES
+    // ================================
+    match /quotes/{quoteId} {
+      // Public can only create (submit quote forms)
+      allow create: if validateQuoteData(request.resource.data);
+      
+      // Admin can read, update, and delete
+      allow read: if isAdmin();
+      allow update: if isAdmin() && 
+        validateQuoteUpdateData(request.resource.data);
+      allow delete: if isAdmin();
+    }
+    
+    // ================================
+    // ADMIN USERS COLLECTION (Optional)
+    // ================================
+    match /admin_users/{userId} {
+      // Only allow admins to read admin user data
+      allow read: if isAdmin();
+      allow write: if isAdmin();
+    }
+    
+    // ================================
+    // HELPER FUNCTIONS
+    // Validate team member data structure
+    function validateTeamData(data) {
+      return data.keys().hasAll(['name', 'role', 'imageUrl']) &&
+        data.name is string && data.name.size() > 0 &&
+        data.role is string && data.role.size() > 0 &&
+        data.imageUrl is string && data.imageUrl.size() > 0;
+    }
+    // ================================
+    
+    // Check if user is authenticated admin
+    function isAdmin() {
+      // Option 1: Simple email-based admin check
+      return request.auth != null && 
+        request.auth.token.email in [
+          'admin@webhence.com',
+          'your-admin-email@domain.com'
+        ];
+      
+      // Option 2: Custom claims based (requires Firebase Admin SDK setup)
+      // return request.auth != null && 
+      //   request.auth.token.admin == true;
+      
+      // Option 3: Check against admin_users collection
+      // return request.auth != null && 
+      //   exists(/databases/$(database)/documents/admin_users/$(request.auth.uid));
+    }
+    
+    // Validate blog data structure
+    function validateBlogData(data) {
+      return data.keys().hasAll(['title', 'content', 'published']) &&
+        data.title is string && data.title.size() > 0 &&
+        data.content is string && data.content.size() > 0 &&
+        data.published is bool &&
+        // Optional fields validation
+        (!('slug' in data) || data.slug is string) &&
+        (!('excerpt' in data) || data.excerpt is string) &&
+        (!('keywords' in data) || data.keywords is string) &&
+        (!('images' in data) || data.images is list) &&
+        (!('thumbnailUrl' in data) || data.thumbnailUrl is string);
+    }
+    
+    // Validate portfolio data structure
+    function validatePortfolioData(data) {
+      return data.keys().hasAll(['title', 'description', 'category']) &&
+        data.title is string && data.title.size() > 0 &&
+        data.description is string && data.description.size() > 0 &&
+        data.category is string && data.category.size() > 0 &&
+        // Optional fields validation
+        (!('status' in data) || data.status in ['completed', 'in-progress', 'upcoming']) &&
+        (!('featured' in data) || data.featured is bool) &&
+        (!('technologies' in data) || data.technologies is list) &&
+        (!('images' in data) || data.images is list) &&
+        (!('thumbnailUrl' in data) || data.thumbnailUrl is string) &&
+        (!('projectUrl' in data) || data.projectUrl is string) &&
+        (!('githubUrl' in data) || data.githubUrl is string);
+    }
+    
+    // Validate contact form data
+    function validateContactData(data) {
+      return data.keys().hasAll(['name', 'email', 'message']) &&
+        data.name is string && data.name.size() > 0 && data.name.size() <= 100 &&
+        data.email is string && data.email.size() > 5 && data.email.size() <= 100 &&
+        data.message is string && data.message.size() > 0 && data.message.size() <= 2000 &&
+        data.status == 'unread' &&
+        // Optional fields validation
+        (!('phone' in data) || (data.phone is string && data.phone.size() <= 20)) &&
+        (!('subject' in data) || (data.subject is string && data.subject.size() <= 200)) &&
+        (!('services' in data) || data.services is list);
+    }
+    
+    // Validate contact update data (for admin updates)
+    function validateContactUpdateData(data) {
+      return // Allow status updates
+        (!('status' in data) || data.status in ['unread', 'read', 'replied']) &&
+        // Allow reply updates
+        (!('reply' in data) || data.reply is string) &&
+        // Prevent modification of core contact data
+        (!('name' in data) || data.name == resource.data.name) &&
+        (!('email' in data) || data.email == resource.data.email) &&
+        (!('message' in data) || data.message == resource.data.message);
+    }
+    
+    // Validate SEO data structure
+    function validateSeoData(data) {
+      return // Allow global SEO settings
+        (!('type' in data) || data.type in ['global', 'page']) &&
+        (!('title' in data) || data.title is string) &&
+        (!('description' in data) || data.description is string) &&
+        (!('keywords' in data) || data.keywords is string) &&
+        (!('canonical' in data) || data.canonical is string) &&
+        (!('ogTitle' in data) || data.ogTitle is string) &&
+        (!('ogDescription' in data) || data.ogDescription is string) &&
+        (!('ogImage' in data) || data.ogImage is string) &&
+        (!('analytics' in data) || data.analytics is map) &&
+        (!('schema' in data) || data.schema is map);
+    }
+    
+    // Validate quote form data
+    function validateQuoteData(data) {
+      return data.keys().hasAll(['name', 'email', 'type']) &&
+        data.name is string && data.name.size() > 0 && data.name.size() <= 100 &&
+        data.email is string && data.email.size() > 5 && data.email.size() <= 100 &&
+        data.type in ['get_quote', 'start_business'] &&
+        data.status == 'pending' &&
+        // Optional fields validation for get_quote type
+        (!('projectType' in data) || (data.projectType is string && data.projectType.size() <= 100)) &&
+        (!('projectDescription' in data) || (data.projectDescription is string && data.projectDescription.size() <= 2000)) &&
+        (!('budget' in data) || (data.budget is string && data.budget.size() <= 50)) &&
+        (!('timeline' in data) || (data.timeline is string && data.timeline.size() <= 50)) &&
+        (!('company' in data) || (data.company is string && data.company.size() <= 100)) &&
+        (!('phone' in data) || (data.phone is string && data.phone.size() <= 20)) &&
+        // Optional fields validation for start_business type
+        (!('businessName' in data) || (data.businessName is string && data.businessName.size() <= 100)) &&
+        (!('businessType' in data) || (data.businessType is string && data.businessType.size() <= 100)) &&
+        (!('targetAudience' in data) || (data.targetAudience is string && data.targetAudience.size() <= 500)) &&
+        (!('currentChallenges' in data) || (data.currentChallenges is string && data.currentChallenges.size() <= 1000)) &&
+        (!('businessGoals' in data) || (data.businessGoals is string && data.businessGoals.size() <= 1000)) &&
+        (!('additionalInfo' in data) || (data.additionalInfo is string && data.additionalInfo.size() <= 1000));
+    }
+    
+    // Validate quote update data (for admin updates)
+    function validateQuoteUpdateData(data) {
+      return // Allow status updates
+        (!('status' in data) || data.status in ['pending', 'in-progress', 'completed', 'cancelled']) &&
+        // Allow admin notes
+        (!('adminNotes' in data) || data.adminNotes is string) &&
+        // Prevent modification of core quote data
+        (!('name' in data) || data.name == resource.data.name) &&
+        (!('email' in data) || data.email == resource.data.email) &&
+        (!('type' in data) || data.type == resource.data.type);
+    }
+  }
+}
